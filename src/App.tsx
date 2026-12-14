@@ -18,7 +18,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { ExpressiveLab } from "./components/ExpressiveLab";
-import { LiveClockChip, Navbar } from "./components/Navbar";
+import { LiveClockChip, MAGIC_PALETTES, MagicPaletteOption, Navbar } from "./components/Navbar";
 import { ProjectsSection } from "./components/ProjectsSection";
 import { M3_SPRINGS, SITE_CONFIG, SITE_COPY } from "./data/portfolio";
 import { ColorSeed, Lang, ThemeMode } from "./types";
@@ -128,7 +128,18 @@ export function App() {
         activeSection={activeSection}
         onToggleLang={() => setLang((l) => (l === "bn" ? "en" : "bn"))}
         onToggleTheme={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
-        onSelectSeed={setSeed}
+        onMagicCycle={() => {
+          const idx = MAGIC_PALETTES.findIndex((p) => p.id === seed);
+          const next = MAGIC_PALETTES[(idx + 1) % MAGIC_PALETTES.length];
+          setSeed(next.id);
+          setTheme(next.recommendedMode);
+          triggerSnack(lang === "bn" ? `ম্যাজিক থিম: ${next.nameBn}` : `Magic Theme: ${next.nameEn}`);
+        }}
+        onPickPalette={(palette: MagicPaletteOption) => {
+          setSeed(palette.id);
+          setTheme(palette.recommendedMode);
+          triggerSnack(lang === "bn" ? `ম্যাজিক থিম: ${palette.nameBn}` : `Magic Theme: ${palette.nameEn}`);
+        }}
       />
 
       <main id="top" className="page-shell">

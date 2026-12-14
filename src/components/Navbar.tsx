@@ -1,8 +1,68 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { Clock, FolderGit2, Home, Mail, Moon, Sparkles, Sun, User } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Clock, FolderGit2, Home, Mail, Moon, Sparkles, Sun, User, Wand2 } from "lucide-react";
 import { M3_SPRINGS } from "../data/portfolio";
 import { ColorSeed, Lang, LocalizedSiteCopy, ThemeMode } from "../types";
+
+export interface MagicPaletteOption {
+  id: ColorSeed;
+  nameBn: string;
+  nameEn: string;
+  recommendedMode: ThemeMode;
+  swatches: [string, string, string];
+}
+
+export const MAGIC_PALETTES: MagicPaletteOption[] = [
+  {
+    id: "indigo",
+    nameBn: "ইন্ডিগো ব্লুম",
+    nameEn: "Indigo Bloom",
+    recommendedMode: "light",
+    swatches: ["#4B46A2", "#E3E0FF", "#A6523C"],
+  },
+  {
+    id: "blush",
+    nameBn: "কোরাল ও ল্যাভেন্ডার",
+    nameEn: "Coral & Lavender",
+    recommendedMode: "light",
+    swatches: ["#DF4A32", "#E9C7FF", "#FFF0F3"],
+  },
+  {
+    id: "cyber",
+    nameBn: "সাইবার লাইম ও ভায়োলেট",
+    nameEn: "Cyber Lime & Violet",
+    recommendedMode: "dark",
+    swatches: ["#85F45D", "#D4B5FF", "#0B0C0E"],
+  },
+  {
+    id: "amber",
+    nameBn: "সোলার অ্যাম্বার",
+    nameEn: "Solar Amber",
+    recommendedMode: "light",
+    swatches: ["#FDB827", "#E25B14", "#FFF4E6"],
+  },
+  {
+    id: "goldnight",
+    nameBn: "অবসিডিয়ান গোল্ড",
+    nameEn: "Obsidian Gold",
+    recommendedMode: "dark",
+    swatches: ["#F7D100", "#E6F06A", "#0E0D07"],
+  },
+  {
+    id: "matcha",
+    nameBn: "মাচা লাইম",
+    nameEn: "Matcha Lime",
+    recommendedMode: "light",
+    swatches: ["#4E9F1D", "#F7EC77", "#F4FBE0"],
+  },
+  {
+    id: "coral",
+    nameBn: "সানসেট কোরাল",
+    nameEn: "Sunset Coral",
+    recommendedMode: "light",
+    swatches: ["#BA1A20", "#FFDAD6", "#735B2E"],
+  },
+];
 
 interface NavbarProps {
   copy: LocalizedSiteCopy;
@@ -12,15 +72,9 @@ interface NavbarProps {
   activeSection: string;
   onToggleLang: () => void;
   onToggleTheme: () => void;
-  onSelectSeed: (seed: ColorSeed) => void;
+  onMagicCycle: () => void;
+  onPickPalette: (palette: MagicPaletteOption) => void;
 }
-
-const SEEDS: { id: ColorSeed; label: string }[] = [
-  { id: "indigo", label: "Indigo Bloom" },
-  { id: "coral", label: "Sunset Coral" },
-  { id: "sage", label: "Forest Sage" },
-  { id: "plum", label: "Royal Plum" },
-];
 
 export const Navbar: React.FC<NavbarProps> = ({
   copy,
@@ -30,8 +84,11 @@ export const Navbar: React.FC<NavbarProps> = ({
   activeSection,
   onToggleLang,
   onToggleTheme,
-  onSelectSeed,
+  onMagicCycle,
+  onPickPalette,
 }) => {
+  const [pickerOpen, setPickerOpen] = React.useState(false);
+
   const navItems = [
     { id: "top", label: copy.navHome, icon: Home },
     { id: "about", label: copy.navAbout, icon: User },
@@ -77,20 +134,24 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </div>
 
-          <div className="bar-controls">
-            <div className="seed-group" role="group" aria-label="Color Seed">
-              {SEEDS.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  className={`seed-dot ${seed === s.id ? "is-active" : ""}`}
-                  data-seed-btn={s.id}
-                  title={s.label}
-                  aria-label={s.label}
-                  onClick={() => onSelectSeed(s.id)}
-                />
-              ))}
-            </div>
+          <div className="bar-controls" style={{ position: "relative" }}>
+            {/* Expressive Magic Button (Cycles through curated multi-color palettes) */}
+            <motion.button
+              type="button"
+              className="magic-pill-btn"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.92 }}
+              transition={M3_SPRINGS.fast}
+              onClick={() => {
+                onMagicCycle();
+                setPickerOpen(true);
+              }}
+              aria-label={copy.magicBtn}
+              title={copy.magicBtn}
+            >
+              <Wand2 size={16} />
+              <span>{copy.magicBtn}</span>
+            </motion.button>
 
             <motion.button
               whileTap={{ scale: 0.92 }}
@@ -113,6 +174,50 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               {theme === "light" ? <Moon size={18} /> : <Sun size={18} />}
             </motion.button>
+
+            {/* Magic Palette Popover */}
+            <AnimatePresence>
+              {pickerOpen && (
+                <motion.div
+                  className="magic-popover"
+                  initial={{ opacity: 0, y: 12, scale: 0.94 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.94 }}
+                  transition={M3_SPRINGS.fast}
+                >
+                  <div className="magic-popover-head">
+                    <span>{lang === "bn" ? "ম্যাজিক কালার থিম" : "Magic Color Themes"}</span>
+                    <button
+                      type="button"
+                      className="magic-close-mini"
+                      onClick={() => setPickerOpen(false)}
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <div className="magic-palette-list">
+                    {MAGIC_PALETTES.map((p) => {
+                      const active = seed === p.id;
+                      return (
+                        <button
+                          key={p.id}
+                          type="button"
+                          className={`magic-palette-row ${active ? "is-active" : ""}`}
+                          onClick={() => onPickPalette(p)}
+                        >
+                          <span className="magic-swatches" aria-hidden="true">
+                            {p.swatches.map((hex) => (
+                              <span key={hex} style={{ background: hex }} />
+                            ))}
+                          </span>
+                          <span className="magic-name">{lang === "bn" ? p.nameBn : p.nameEn}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </nav>
       </header>

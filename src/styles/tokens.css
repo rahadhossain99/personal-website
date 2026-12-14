@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Material Design 3 Expressive — Authoritative Design Tokens
+   Material Design 3 Expressive — 7 Curated Tonal Palettes (Light & Dark)
    ========================================================================== */
 
 :root {
@@ -21,22 +21,19 @@
   --md-ref-typeface-brand: "Anek Bangla", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --md-ref-typeface-plain: "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
-  /* Default Seed: Indigo Bloom (Light) */
+  /* 1. Indigo Bloom (Light) */
   --md-sys-color-primary: #4B46A2;
   --md-sys-color-on-primary: #FFFFFF;
   --md-sys-color-primary-container: #E3E0FF;
   --md-sys-color-on-primary-container: #140D5E;
-
   --md-sys-color-secondary: #5C5B72;
   --md-sys-color-on-secondary: #FFFFFF;
   --md-sys-color-secondary-container: #E2E0F9;
   --md-sys-color-on-secondary-container: #19182C;
-
   --md-sys-color-tertiary: #A6523C;
   --md-sys-color-on-tertiary: #FFFFFF;
   --md-sys-color-tertiary-container: #FFDBD0;
   --md-sys-color-on-tertiary-container: #3D1004;
-
   --md-sys-color-surface: #FCF8FF;
   --md-sys-color-on-surface: #1B1B22;
   --md-sys-color-on-surface-variant: #474654;
@@ -44,11 +41,8 @@
   --md-sys-color-surface-container-low: #F6F2FB;
   --md-sys-color-surface-container: #F0ECF6;
   --md-sys-color-surface-container-high: #EAE6F0;
-  --md-sys-color-surface-container-highest: #E4E0EB;
-
   --md-sys-color-outline: #777685;
   --md-sys-color-outline-variant: #C8C5D5;
-
   --md-sys-color-inverse-surface: #302F37;
   --md-sys-color-inverse-on-surface: #F3EFFA;
 
@@ -57,6 +51,70 @@
   --md-elevation-3: 0 20px 48px rgba(27, 27, 34, 0.14), 0 4px 12px rgba(27, 27, 34, 0.06);
 }
 
+/* 2. Coral & Lavender Blush (M3 Expressive Showcase Light) */
+:root[data-seed="blush"][data-theme="light"] {
+  --md-sys-color-primary: #DF4A32;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #FFDAD4;
+  --md-sys-color-on-primary-container: #410903;
+  --md-sys-color-secondary: #8344B8;
+  --md-sys-color-secondary-container: #E9C7FF;
+  --md-sys-color-on-secondary-container: #2D0050;
+  --md-sys-color-tertiary: #C84D38;
+  --md-sys-color-tertiary-container: #FFCCBF;
+  --md-sys-color-on-tertiary-container: #3D0B03;
+  --md-sys-color-surface: #FFF0F3;
+  --md-sys-color-on-surface: #25191B;
+  --md-sys-color-on-surface-variant: #574145;
+  --md-sys-color-surface-container-lowest: #FFFFFF;
+  --md-sys-color-surface-container-low: #FFE8EC;
+  --md-sys-color-surface-container: #FDE0E6;
+  --md-sys-color-outline-variant: #E8C2CA;
+}
+
+/* 3. Solar Amber & Cream (M3 Expressive Showcase Warm) */
+:root[data-seed="amber"][data-theme="light"] {
+  --md-sys-color-primary: #D95412;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #FFD369;
+  --md-sys-color-on-primary-container: #361C00;
+  --md-sys-color-secondary: #8A5100;
+  --md-sys-color-secondary-container: #FFE0B5;
+  --md-sys-color-on-secondary-container: #2C1600;
+  --md-sys-color-tertiary: #E25B14;
+  --md-sys-color-tertiary-container: #FFDBC9;
+  --md-sys-color-on-tertiary-container: #3A1100;
+  --md-sys-color-surface: #FFF4E6;
+  --md-sys-color-on-surface: #241A10;
+  --md-sys-color-on-surface-variant: #594635;
+  --md-sys-color-surface-container-lowest: #FFFFFF;
+  --md-sys-color-surface-container-low: #FCECD9;
+  --md-sys-color-surface-container: #F7E3CC;
+  --md-sys-color-outline-variant: #E2C7AD;
+}
+
+/* 4. Matcha Lime & Lemon (M3 Expressive Showcase Fresh) */
+:root[data-seed="matcha"][data-theme="light"] {
+  --md-sys-color-primary: #4E9F1D;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #D0F89E;
+  --md-sys-color-on-primary-container: #122B00;
+  --md-sys-color-secondary: #687312;
+  --md-sys-color-secondary-container: #F7EC77;
+  --md-sys-color-on-secondary-container: #222500;
+  --md-sys-color-tertiary: #2C7E4F;
+  --md-sys-color-tertiary-container: #BCEFD0;
+  --md-sys-color-on-tertiary-container: #002110;
+  --md-sys-color-surface: #F4FBE0;
+  --md-sys-color-on-surface: #181E0E;
+  --md-sys-color-on-surface-variant: #444D35;
+  --md-sys-color-surface-container-lowest: #FFFFFF;
+  --md-sys-color-surface-container-low: #ECF5D3;
+  --md-sys-color-surface-container: #E4EFC7;
+  --md-sys-color-outline-variant: #C6D3A8;
+}
+
+/* 5. Sunset Coral (Light) */
 :root[data-seed="coral"][data-theme="light"] {
   --md-sys-color-primary: #BA1A20;
   --md-sys-color-primary-container: #FFDAD6;
@@ -72,36 +130,33 @@
   --md-sys-color-outline-variant: #D8C2BF;
 }
 
-:root[data-seed="sage"][data-theme="light"] {
-  --md-sys-color-primary: #1B6B4F;
-  --md-sys-color-primary-container: #A7F2CE;
-  --md-sys-color-on-primary-container: #002115;
-  --md-sys-color-secondary-container: #CFE9D9;
-  --md-sys-color-on-secondary-container: #0A1F16;
-  --md-sys-color-tertiary: #3D6373;
-  --md-sys-color-tertiary-container: #C1E8FB;
-  --md-sys-color-on-tertiary-container: #001F29;
-  --md-sys-color-surface: #F5FBF6;
-  --md-sys-color-surface-container-low: #EFF5F0;
-  --md-sys-color-surface-container: #E9EFEA;
-  --md-sys-color-outline-variant: #BFC9C2;
+/* 6. Cyber Lime & Electric Violet (Dark-First M3 Expressive) */
+:root[data-seed="cyber"][data-theme="light"] {
+  --md-sys-color-primary: #3F9B20;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #85F45D;
+  --md-sys-color-on-primary-container: #062100;
+  --md-sys-color-secondary: #68449C;
+  --md-sys-color-secondary-container: #E5D1FF;
+  --md-sys-color-on-secondary-container: #24005A;
+  --md-sys-color-surface: #F6F8F3;
+  --md-sys-color-surface-container-low: #EDF1E8;
+  --md-sys-color-surface-container: #E5EAE0;
 }
 
-:root[data-seed="plum"][data-theme="light"] {
-  --md-sys-color-primary: #7B3E8C;
-  --md-sys-color-primary-container: #FAD7FF;
-  --md-sys-color-on-primary-container: #31003F;
-  --md-sys-color-secondary-container: #F0DCF3;
-  --md-sys-color-on-secondary-container: #231727;
-  --md-sys-color-tertiary: #815152;
-  --md-sys-color-tertiary-container: #FFDAD9;
-  --md-sys-color-on-tertiary-container: #331012;
-  --md-sys-color-surface: #FFF7FC;
-  --md-sys-color-surface-container-low: #FAF0F8;
-  --md-sys-color-surface-container: #F4EAF2;
-  --md-sys-color-outline-variant: #D1C2CF;
+:root[data-seed="goldnight"][data-theme="light"] {
+  --md-sys-color-primary: #997B00;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #FFE87A;
+  --md-sys-color-on-primary-container: #292000;
+  --md-sys-color-surface: #FCF9EE;
+  --md-sys-color-surface-container-low: #F5F0DF;
+  --md-sys-color-surface-container: #EEE8D3;
 }
 
+/* ==========================================================================
+   Dark Theme Overrides for All 7 Palettes
+   ========================================================================== */
 :root[data-theme="dark"] {
   --md-sys-color-primary: #C4C0FF;
   --md-sys-color-on-primary: #201A73;
@@ -123,9 +178,78 @@
   --md-sys-color-outline-variant: #474654;
   --md-sys-color-inverse-surface: #E5E1EC;
   --md-sys-color-inverse-on-surface: #302F37;
-  --md-elevation-1: 0 2px 6px rgba(0, 0, 0, 0.3);
-  --md-elevation-2: 0 10px 28px rgba(0, 0, 0, 0.4);
-  --md-elevation-3: 0 22px 54px rgba(0, 0, 0, 0.56);
+  --md-elevation-1: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --md-elevation-2: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --md-elevation-3: 0 22px 54px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-seed="cyber"][data-theme="dark"] {
+  --md-sys-color-primary: #85F45D;
+  --md-sys-color-on-primary: #072100;
+  --md-sys-color-primary-container: #27421B;
+  --md-sys-color-on-primary-container: #A4FF82;
+  --md-sys-color-secondary: #D4B5FF;
+  --md-sys-color-secondary-container: #392854;
+  --md-sys-color-on-secondary-container: #EBD8FF;
+  --md-sys-color-tertiary: #B39DDB;
+  --md-sys-color-tertiary-container: #2C223D;
+  --md-sys-color-on-tertiary-container: #E7DCFF;
+  --md-sys-color-surface: #0B0C0E;
+  --md-sys-color-surface-container-lowest: #121417;
+  --md-sys-color-surface-container-low: #181A1F;
+  --md-sys-color-surface-container: #1F2229;
+  --md-sys-color-outline-variant: #343844;
+}
+
+:root[data-seed="goldnight"][data-theme="dark"] {
+  --md-sys-color-primary: #F7D100;
+  --md-sys-color-on-primary: #261F00;
+  --md-sys-color-primary-container: #473C00;
+  --md-sys-color-on-primary-container: #FFF088;
+  --md-sys-color-secondary: #E6F06A;
+  --md-sys-color-secondary-container: #383B08;
+  --md-sys-color-on-secondary-container: #F3FA92;
+  --md-sys-color-tertiary: #D8C78A;
+  --md-sys-color-tertiary-container: #3E3614;
+  --md-sys-color-on-tertiary-container: #F7E7A8;
+  --md-sys-color-surface: #0E0D07;
+  --md-sys-color-surface-container-lowest: #16140A;
+  --md-sys-color-surface-container-low: #1D1B0F;
+  --md-sys-color-surface-container: #252214;
+  --md-sys-color-outline-variant: #443F28;
+}
+
+:root[data-seed="blush"][data-theme="dark"] {
+  --md-sys-color-primary: #FFB4A8;
+  --md-sys-color-on-primary: #630E03;
+  --md-sys-color-primary-container: #8B2010;
+  --md-sys-color-on-primary-container: #FFDAD4;
+  --md-sys-color-secondary-container: #53267A;
+  --md-sys-color-on-secondary-container: #E9C7FF;
+  --md-sys-color-tertiary-container: #732014;
+  --md-sys-color-on-tertiary-container: #FFCCBF;
+}
+
+:root[data-seed="amber"][data-theme="dark"] {
+  --md-sys-color-primary: #FFB77C;
+  --md-sys-color-on-primary: #4F2500;
+  --md-sys-color-primary-container: #723600;
+  --md-sys-color-on-primary-container: #FFDCC1;
+  --md-sys-color-secondary-container: #5B3D00;
+  --md-sys-color-on-secondary-container: #FFE0B5;
+  --md-sys-color-tertiary-container: #6E2900;
+  --md-sys-color-on-tertiary-container: #FFDBC9;
+}
+
+:root[data-seed="matcha"][data-theme="dark"] {
+  --md-sys-color-primary: #9FE270;
+  --md-sys-color-on-primary: #173800;
+  --md-sys-color-primary-container: #285200;
+  --md-sys-color-on-primary-container: #D0F89E;
+  --md-sys-color-secondary-container: #424805;
+  --md-sys-color-on-secondary-container: #F7EC77;
+  --md-sys-color-tertiary-container: #004E2A;
+  --md-sys-color-on-tertiary-container: #BCEFD0;
 }
 
 :root[data-seed="coral"][data-theme="dark"] {
@@ -135,31 +259,6 @@
   --md-sys-color-on-primary-container: #FFDAD6;
   --md-sys-color-secondary-container: #5D3F3C;
   --md-sys-color-on-secondary-container: #FFDAD6;
-  --md-sys-color-tertiary: #E2C28C;
   --md-sys-color-tertiary-container: #594319;
   --md-sys-color-on-tertiary-container: #FFDFAA;
-}
-
-:root[data-seed="sage"][data-theme="dark"] {
-  --md-sys-color-primary: #8BD6B3;
-  --md-sys-color-on-primary: #003826;
-  --md-sys-color-primary-container: #005139;
-  --md-sys-color-on-primary-container: #A7F2CE;
-  --md-sys-color-secondary-container: #354B40;
-  --md-sys-color-on-secondary-container: #CFE9D9;
-  --md-sys-color-tertiary: #A5CCDF;
-  --md-sys-color-tertiary-container: #244B5B;
-  --md-sys-color-on-tertiary-container: #C1E8FB;
-}
-
-:root[data-seed="plum"][data-theme="dark"] {
-  --md-sys-color-primary: #EBB2FA;
-  --md-sys-color-on-primary: #490E5A;
-  --md-sys-color-primary-container: #612672;
-  --md-sys-color-on-primary-container: #FAD7FF;
-  --md-sys-color-secondary-container: #4F4253;
-  --md-sys-color-on-secondary-container: #F0DCF3;
-  --md-sys-color-tertiary: #F5B7B8;
-  --md-sys-color-tertiary-container: #663B3C;
-  --md-sys-color-on-tertiary-container: #FFDAD9;
 }

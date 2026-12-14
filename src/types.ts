@@ -1,6 +1,13 @@
 export type Lang = "bn" | "en";
 export type ThemeMode = "light" | "dark";
-export type ColorSeed = "indigo" | "coral" | "sage" | "plum";
+export type ColorSeed =
+  | "indigo"
+  | "blush"
+  | "amber"
+  | "matcha"
+  | "cyber"
+  | "goldnight"
+  | "coral";
 export type ProjectCategory = "all" | "android" | "web";
 export type SpringPresetKey = "fast" | "default" | "slow";
 
@@ -30,6 +37,7 @@ export interface LocalizedSiteCopy {
   navProjects: string;
   navLab: string;
   navContact: string;
+  magicBtn: string;
   statusText: string;
   greeting: string;
   fullName: string;
